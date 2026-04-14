@@ -1,0 +1,222 @@
+/* styles.css */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #0a0005;
+  color: #ffe6e6;
+  font-family: 'Playfair Display', serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+.background {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at 20% 30%, #1a000a 0%, #0a0005 70%);
+  z-index: -2;
+}
+
+.container {
+  position: relative;
+  z-index: 5;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+h1 {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(3.2rem, 12vw, 5.8rem);
+  color: #ff4d4d;
+  margin-bottom: 50px;
+  text-shadow: 0 0 30px rgba(255, 77, 77, 0.4);
+}
+
+.confession-box {
+  background: rgba(10, 0, 5, 0.75);
+  border: 1px solid rgba(255, 77, 77, 0.25);
+  border-radius: 18px;
+  padding: 30px 25px;
+  min-height: 220px;
+  margin-bottom: 60px;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 10px 40px rgba(0,0,0,0.7);
+}
+
+#confessionText {
+  font-size: clamp(1.3rem, 4.5vw, 1.7rem);
+  line-height: 1.7;
+  color: #ffe6e6;
+  white-space: pre-wrap;
+}
+
+.floating-elements {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  overflow: hidden;
+}
+
+.float {
+  position: absolute;
+  font-size: 2.8rem;
+  opacity: 0.35;
+  animation: float 18s linear infinite;
+  will-change: transform, opacity;
+}
+
+.float.rose       { font-size: 3.2rem; animation-duration: 22s; }
+.float.sunflower  { font-size: 3.8rem; animation-duration: 26s; }
+.float.cloud      { font-size: 5rem;    opacity: 0.25; animation-duration: 35s; }
+.float.heart      { font-size: 2.4rem; }
+
+@keyframes float {
+  0%   { transform: translateY(110vh) translateX(-30vw) rotate(0deg); opacity: 0; }
+  10%  { opacity: 0.4; }
+  90%  { opacity: 0.4; }
+  100% { transform: translateY(-30vh) translateX(40vw) rotate(360deg); opacity: 0; }
+}
+
+.proposal {
+  margin-top: 40px;
+}
+
+.proposal h2 {
+  font-family: 'Cinzel Decorative', cursive;
+  font-size: clamp(2.4rem, 8vw, 3.8rem);
+  color: #ff4d4d;
+  margin-bottom: 30px;
+  text-shadow: 0 0 25px rgba(255, 77, 77, 0.5);
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  justify-content: center;
+}
+
+button {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  padding: 16px 50px;
+  border-radius: 50px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.25s;
+}
+
+#yesBtn {
+  background: linear-gradient(135deg, #ff4d4d, #cc0000);
+  color: white;
+  box-shadow: 0 8px 25px rgba(204, 0, 0, 0.5);
+}
+
+#yesBtn:hover {
+  transform: scale(1.12);
+  box-shadow: 0 12px 35px rgba(204, 0, 0, 0.7);
+}
+
+#noBtn {
+  background: #1a000a;
+  color: #ff9999;
+  border: 2px solid #660000;
+  box-shadow: 0 0 15px rgba(102, 0, 0, 0.6);
+}
+
+#noBtn:hover {
+  background: #330000;
+}
+
+/* Modal */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 0, 5, 0.92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.6s;
+}
+
+.modal.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-content {
+  background: rgba(20, 0, 10, 0.9);
+  border: 2px solid #990000;
+  border-radius: 20px;
+  padding: 40px 30px;
+  max-width: 90%;
+  text-align: center;
+  box-shadow: 0 0 60px rgba(153, 0, 0, 0.6);
+}
+
+.modal-content h2 {
+  color: #ff9999;
+  font-size: 2.8rem;
+  margin-bottom: 20px;
+}
+
+.modal-content button {
+  margin-top: 25px;
+  background: #ff4d4d;
+  color: white;
+  font-size: 1.4rem;
+  padding: 14px 40px;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .confession-box { padding: 25px 18px; }
+  button { padding: 14px 40px; font-size: 1.4rem; }
+}
+
+/* Paso 2 - Botón "¿Quieres leer más?" */
+#step2 {
+  margin: 50px 0 40px;
+  text-align: center;
+}
+
+.continue-btn {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.85rem;
+  padding: 18px 65px;
+  background: linear-gradient(135deg, #ff4d4d, #cc0000);
+  color: white;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(204, 0, 0, 0.6);
+  transition: all 0.3s ease;
+}
+
+.continue-btn:hover {
+  transform: scale(1.08);
+  box-shadow: 0 15px 40px rgba(204, 0, 0, 0.8);
+}
+
+/* Paso 3 - Propuesta */
+#step3 .proposal {
+  text-align: center;
+}
+
+#step3 h2 {
+  font-family: 'Cinzel Decorative', cursive;
+  font-size: clamp(2.4rem, 8vw, 3.8rem);
+  color: #ff4d4d;
+  margin-bottom: 35px;
+  text-shadow: 0 0 25px rgba(255, 77, 77, 0.5);
+}

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Para ti DAYANNINE ... 💙</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Great+Vibes&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<!-- Música de fondo invisible (YouTube) -->
+  <iframe 
+    id="musicPlayer"
+    width="1" 
+    height="1" 
+    src="https://www.youtube.com/embed/W03KTwbeGMo?autoplay=1&mute=1&loop=1&playlist=W03KTwbeGMo&controls=0&modestbranding=1&rel=0&showinfo=0" 
+    frameborder="0" 
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+    style="position: absolute; top: -9999px; left: -9999px; opacity: 0; pointer-events: none;">
+  </iframe>
+  
+  <div class="background"></div>
+
+  <div class="container">
+    <h1>Mi niña de ojitos divinos</h1>
+
+    <!-- Paso 1: Mensaje largo -->
+    <div id="step1">
+      <div class="confession-box">
+        <p id="confessionText"></p>
+      </div>
+    </div>
+
+    <!-- Paso 2: Botón "¿Quieres leer más?" -->
+    <div id="step2" class="hidden">
+      <button id="continueBtn" class="continue-btn">¿Quieres seguir leyendo?</button>
+    </div>
+
+    <!-- Paso 3: Propuesta "¿Quieres ser mi novia?" -->
+    <div id="step3" class="hidden">
+      <div class="proposal">
+        <h2>¿Quieres ser mi novia?</h2>
+        <div class="buttons">
+          <button id="yesBtn">Sí, acepto 💙</button>
+          <button id="noBtn">No...</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Elementos flotantes -->
+  <div class="floating-elements">
+    <span class="float rose">🌹</span>
+    <span class="float sunflower">🌻</span>
+    <span class="float cloud">☁️</span>
+    <span class="float heart">❤️</span>
+    <span class="float rose">🌹</span>
+    <span class="float sunflower">🌻</span>
+    <span class="float cloud">☁️</span>
+    <span class="float heart">💙</span>
+  </div>
+
+
+
+
+  <!-- Paso 4: Mensaje final (Modal) -->
+  <div id="celebrationModal" class="modal hidden">
+    <div class="modal-content">
+      <h2> Yieeeeee! Eres mi novia ahora jijiji💙</h2>
+      <p>Te amo más de lo que mis palabras pueden decir</p>
+      <button id="closeModal">Te abrazo fuerte</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
